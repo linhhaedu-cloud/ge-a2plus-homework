@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A2+ Unit 1 · Homework games</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A2+ Unit 1 · Homework games</title>
 <style>
 @font-face {
   font-family: 'Fredoka';
@@ -62,6 +62,7 @@ select{font:inherit;font-size:16px;padding:6px;border-radius:10px;border:2px sol
 <div class="trow"><button class="btn main" id="send">📤 Submit to teacher</button><button class="btn" id="resetall">🧹 Reset</button><span class="sub" id="sendmsg" style="margin:0"></span></div>
 <div class="bar"><i id="pb"></i></div></div>
 <div id="games"></div>
+<p class="sub" style="text-align:center;color:#fff9;margin:10px 0">version 3.3 · 28 Dec 2026</p>
 
 </div>
 <div class="modal hide" id="pick"><div class="mbox"><h2>🎮 Choose a game</h2><p class="sub">★ = finished. You can come back to any game.</p><div class="nav" id="nav"></div><button class="btn" id="pickx">✕ Close</button></div></div>
@@ -77,32 +78,32 @@ var G=[
  items:[
  ['Your friend Ann tells you at lunch: “I got a new job!”','react'],
  ['Your colleague Tom says: “I’m learning to cook.” You want to know more.','more'],
- ['You finish telling a short story to a stranger at a bus stop. Give the turn back.','pass'],
+ ['You finish telling a short story to a stranger at a bus stop. Now ask about them.','pass'],
  ['At a party, the talk about work is finished. You want a new topic.','topic'],
- ['Your pizza arrives while you are chatting with a neighbour. You want to leave politely.','end'],
+ ['Your pizza arrives and the chat with your neighbour is finished. You want to leave politely.','end'],
  ['Your neighbour says: “I get up at six every day.” You do too.','same'],
  ['A customer tells you at the desk: “My flight was late again.” Show you are interested.','react'],
- ['Your friend says: “I moved to a new flat.” Ask a question.','more']]},
+ ['Your friend says: “I moved to a new flat.” Ask what it is like.','more']]},
 {id:'H2',name:'Listen and pick the best reaction',skill:'Reviews: reactions and voice',desc:'Read what the person says, then choose the best reaction. Real audio is coming soon.',type:'listen',
  items:[
  ['Ann says to you at the café: “I started yoga classes.”','Oh, really? So, what’s it like?',['Oh, really? So, what’s it like?','Anyway, I should go.','Yes, I am a teacher.'],'Oh, really? shows interest and the question keeps Ann talking.'],
- ['Your neighbour says in the lift: “It is so cold today!”','Same here. I wear two coats!',['Anyway, I should go.','Same here. I wear two coats!','What about me?'],'Same here agrees and adds a little more.'],
+ ['Your neighbour says in the lift: “I always feel cold in winter.”','Same here. I wear two coats!',['Anyway, I should go.','Same here. I wear two coats!','What about me?'],'Same here agrees and adds a little more.'],
  ['Mia says at the party: “I work in a hotel.”','That’s interesting. Do you like it?',['By the way, I like pizza.','That’s interesting. Do you like it?','OK. Goodbye.'],'That’s interesting + a question shows you care.'],
  ['Tom says at the bus stop: “I live near the park. What about you?”','I live near the station. Is it quiet near the park?',['No.','I live near the station. Is it quiet near the park?','Anyway, I should go.'],'Answer, then ask one more question.'],
- ['At the end of a long talk, your bus comes. Tom says: “…and that is my story.”','Anyway, I should go. It was great talking to you.',['Same here.','Anyway, I should go. It was great talking to you.','So, what’s it like?'],'This is the polite way to end the talk.']]},
+ ['At the end of a long talk, your bus comes. Tom says: “And that is my story.”','Anyway, I should go. It was great talking to you.',['Same here.','Anyway, I should go. It was great talking to you.','So, what’s it like?'],'“Anyway, I should go” is the polite way to end the talk.']]},
 {id:'H8',name:'Catch the phrase in the wrong place',skill:'Reviews: when to use each phrase',desc:'Tap the line where the phrase does not fit.',type:'catch',
  items:[
- ['Two colleagues, Mia and Tom, meet in the kitchen at work.',['Mia: Hi Tom! Did you have a good weekend?','Tom: Anyway, I should go.','Mia: Oh, really? You just came in!'],1,'“Anyway, I should go” ends a talk. It does not fit at the start.'],
- ['A friend, Ann, tells Ben about her new job at a café.',['Ann: I started a new job last week.','Ben: Oh, really? So, what’s it like?','Ann: Same here. I do not like it.'],2,'Same here means “me too”. Ann cannot say it about her own news.'],
+ ['Two colleagues, Mia and Tom, meet in the kitchen at work. Tom has just come in.',['Mia: Hi Tom! Did you have a good weekend?','Tom: Anyway, I should go.','Mia: Oh, really? You just came in!'],1,'“Anyway, I should go” ends a talk. It does not fit at the start.'],
+ ['A friend, Ann, tells Ben about her new job at a café.',['Ann: I started a new job last week.','Ben: Oh, really? So, what’s it like?','Ann: Same here. It is a nice café.'],2,'Same here means “me too”. Ben said nothing about himself, so it does not fit.'],
  ['At a party, Lan and Sam talk about their jobs.',['Lan: I’m a nurse. What about you?','Sam: By the way, I’m a driver.','Lan: That’s interesting.'],1,'By the way changes the topic. Sam is just answering Lan’s question.'],
- ['In a queue at the bank, two strangers chat.',['A: It is a long queue today.','B: Same here. I wait every Friday.','A: Anyway, I should go. I just arrived.'],2,'So, what’s it like? asks about someone’s new experience, not the queue.'],
- ['A neighbour tells you about a trip.',['Neighbour: I went to Da Nang last week.','You: That’s interesting. What did you do there?','Neighbour: Anyway, I should go. Tell me more!'],2,'The neighbour says goodbye and then asks to hear more. That does not match.']]},
+ ['In a queue at the bank, two strangers chat.',['A: It is a long queue today.','B: Yes, it is. I come here every Friday.','A: Anyway, I should go. I just arrived.'],2,'“Anyway, I should go” ends a talk. A just arrived, so it is too early to leave.'],
+ ['A neighbour tells you about a trip.',['Neighbour: I went to Da Nang last week.','You: That’s interesting. What did you do there?','Neighbour: Anyway, I should go. Tell me more!'],2,'“Anyway, I should go” ends the talk, but then the neighbour says “Tell me more!”. That does not match.']]},
 {id:'H10',name:'Choose the follow-up question',skill:'Reviews: questions that keep talking',desc:'Pick the question that keeps the talk going.',type:'mcq',
  items:[
  ['Your friend Hoa says: “I’m learning to swim.”',['Is it hard?','I can swim.','Goodbye.'],0,'A question about her experience keeps Hoa talking.'],
  ['A new colleague, Minh, says: “I moved here from Hue.”',['Do you like it here?','Hue is far.','I do not know.'],0,'Do you like it here? invites Minh to say more.'],
  ['A neighbour says in the lift: “I started a cooking class.”',['What kind of food do you cook?','Yes.','I eat rice.'],0,'What kind of … gives the neighbour many things to say.'],
- ['At a bus stop, a stranger says: “I work at the airport.”',['What do you do there?','Me too, no.','Buses are slow.'],0,'Ask one more question about the job.'],
+ ['At a bus stop, a stranger says: “I work at the airport.”',['What do you do there?','I never fly.','Buses are slow.'],0,'Ask one more question about the job.'],
  ['Your friend Lan says: “I got a puppy!”',['What is its name?','Okay.','I have a car.'],0,'A question about the puppy shows interest.']]},
 {id:'H11',name:'Record 60 seconds',skill:'Practises: speaking with the six phrases',desc:'Talk to a friend on the phone for 60 seconds. Tap each phrase when you use it.',type:'rec'},
 {id:'H12',name:'Come-back round',skill:'Reviews: items you missed + the six phrases',desc:'Short mixed round. Missed items from today come back here.',type:'review'}
