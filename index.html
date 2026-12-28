@@ -24,7 +24,7 @@ h1,h2,h3,.btn,.chip{font-family:Fredoka,Lexend,sans-serif}
 .wrap{max-width:980px;margin:0 auto}
 .top{background:#fff3e2;border-radius:18px;padding:8px 14px;margin-bottom:8px;box-shadow:0 6px 18px #0003}
 .top h1{margin:0;font-size:21px;color:var(--accink)}
-.top p{margin:2px 0 0;color:var(--mute);font-size:14px}.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}.trow .btn{margin:0}.trow a{color:var(--acc);font-weight:700}
+.top p{margin:2px 0 0;color:var(--mute);font-size:14px}.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}.trow .btn{margin:0;font-size:16px;padding:5px 12px}.trow a{color:var(--acc);font-weight:700}
 .bar{height:12px;background:#e7d5c0;border-radius:8px;margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
 .stat{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--accink)}
 .card{background:#fff;border-radius:20px;padding:16px 18px;margin:12px 0;box-shadow:0 6px 18px #0002}
@@ -59,9 +59,10 @@ select{font:inherit;font-size:16px;padding:6px;border-radius:10px;border:2px sol
 </style></head><body><div class="wrap">
 <div class="top"><h1>Keep the conversation going · Games at home</h1>
 <div class="trow"><button class="btn main" id="opengames">🎮 Games: <span id="curg">—</span></button><span class="stat"><span id="stars">★ 0</span><span id="streak">🔥 streak 0</span><span id="gdone">0/6 games</span></span><span>👤 <b id="who"></b> · <a href="#" id="chname">change name</a></span></div>
+<div class="trow"><button class="btn main" id="send">📤 Submit to teacher</button><button class="btn" id="resetall">🧹 Reset</button><span class="sub" id="sendmsg" style="margin:0"></span></div>
 <div class="bar"><i id="pb"></i></div></div>
 <div id="games"></div>
-<div class="card" id="fin"><h2>Submit to your teacher</h2><p class="sub">Play at least one game to the end, then press Submit. It sends your name, your game scores and the minutes. If it does not work, copy the progress code and send it to your teacher.</p><button class="btn main" id="send">📤 Submit to teacher</button><p class="sub" id="sendmsg"></p><div class="code" id="pcode"></div><button class="btn main" id="copy">Copy progress code</button><button class="btn" id="resetall">🧹 Reset all</button></div>
+
 </div>
 <div class="modal hide" id="pick"><div class="mbox"><h2>🎮 Choose a game</h2><p class="sub">★ = finished. You can come back to any game.</p><div class="nav" id="nav"></div><button class="btn" id="pickx">✕ Close</button></div></div>
 <div class="modal hide" id="gate"><div class="mbox"><h2>Hello! What is your name?</h2><p class="sub">Type your name (a nickname is OK). Your teacher will see it with your scores. Then your games open.</p><input type="text" id="nm" maxlength="30" placeholder="Your name" style="max-width:none"><p class="sub" id="nmerr"></p><button class="btn main" id="gostart">Start ▸</button></div></div>
@@ -110,7 +111,7 @@ var G=[
 function $(q,r){return (r||document).querySelector(q)}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 function stars(){var t=0;for(var k in S.g)t+=S.g[k].stars||0;return t}
-function head(){var done=Object.keys(S.g).filter(function(k){return S.g[k].done}).length;$('#stars').textContent='★ '+stars();$('#streak').textContent='🔥 streak '+S.streak;$('#gdone').textContent=done+'/6 games';$('#pb').style.width=(done/6*100)+'%';[].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('done',!!(S.g[b.dataset.id]&&S.g[b.dataset.id].done))});$('#send').disabled=done<1;if(done<1){$('#sendmsg').textContent='Play at least one game to the end first. Then you can submit.'}else if(/^Play at least/.test($('#sendmsg').textContent)){$('#sendmsg').textContent=''};$('#who').textContent=S.name||'—';var c=S.name||'—';$('#pcode').textContent=c+'|'+G.map(function(g){return g.id+':'+((S.g[g.id]||{}).stars||0)}).join(',')+'|best streak '+S.best}
+function head(){var done=Object.keys(S.g).filter(function(k){return S.g[k].done}).length;$('#stars').textContent='★ '+stars();$('#streak').textContent='🔥 streak '+S.streak;$('#gdone').textContent=done+'/6 games';$('#pb').style.width=(done/6*100)+'%';[].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('done',!!(S.g[b.dataset.id]&&S.g[b.dataset.id].done))});$('#send').disabled=done<1;$('#send').title=done<1?'Play 1 game first':'';if(done<1){$('#sendmsg').textContent='Play 1 game first'}else if(/^Play 1 game/.test($('#sendmsg').textContent)){$('#sendmsg').textContent=''};$('#who').textContent=S.name||'—';}
 function hit(ok,item){if(!S.t0)S.t0=Date.now();if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak}else{S.streak=0;if(item&&S.wrong.indexOf(item)<0)S.wrong.push(item)}save();head()}
 function finish(id,sc,max){if(!S.t0)S.t0=Date.now();var s=sc>=max*.8?3:sc>=max*.5?2:1;S.g[id]={done:1,stars:s,score:sc,max:max};save();head()}
 function box(g){var c=el('<div class="card hide" id="g_'+g.id+'"><span class="skill">'+g.skill+'</span><h2>'+g.name+'</h2><p class="sub">'+g.desc+'</p><div class="gb"></div></div>');$('#games').appendChild(c);return $('.gb',c)}
@@ -173,14 +174,13 @@ $('#chname').onclick=function(e){e.preventDefault();openGate()};
 $('#opengames').onclick=function(){if(!S.name){openGate();return}$('#pick').classList.remove('hide')};
 $('#pickx').onclick=function(){$('#pick').classList.add('hide')};$('#pick').onclick=function(e){if(e.target===this)this.classList.add('hide')};
 if(!S.name)openGate();
-$('#copy').onclick=function(){var t=$('#pcode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#copy').textContent='Copied ✔'},function(){var r=document.createRange();r.selectNodeContents($('#pcode'));getSelection().removeAllRanges();getSelection().addRange(r)})};
 var EXEC='https://script.google.com/macros/s/AKfycbzKA2C5rjc-760_3v8REKY1Cc2I9b6V_WUEkd-on7dymc_cq_aOlLzzc_DZ_-qNftLn/exec',KK='fd33578b6fe87c07';
 $('#send').onclick=function(){var c=cleanName(S.name);var m=$('#sendmsg');if(!c){openGate();return}
 var games=G.filter(function(g){return S.g[g.id]&&S.g[g.id].done}).map(function(g){var r=S.g[g.id];return {id:g.id,score:r.score||0,max:r.max||0,stars:r.stars||0}});
-if(!games.length){m.textContent='Play at least one game to the end first. Then you can submit.';return}
+if(!games.length){m.textContent='Play 1 game first';return}
 var mins=S.t0?Math.min(180,Math.round((Date.now()-S.t0)/60000)):0;
 m.textContent='Sending…';
-try{fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:KK,code:c,minutes:mins,games:games})}).then(function(){m.textContent='Sent ✔ Your teacher will see it. You can also copy the progress code below as a backup.'},function(){m.textContent='Could not send. Please copy the progress code below and send it to your teacher.'})}catch(e){m.textContent='Could not send. Please copy the progress code below and send it to your teacher.'}};
+try{fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:KK,code:c,minutes:mins,games:games})}).then(function(){m.textContent='Sent ✔'},function(){m.textContent='Could not send. Please try again.'})}catch(e){m.textContent='Could not send. Please try again.'}};
 $('#resetall').onclick=function(){if(confirm('Reset all games and scores on this device?')){localStorage.removeItem(KEY);location.reload()}};
 go('H1');head();
 </script></body></html>
