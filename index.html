@@ -55,14 +55,48 @@ select{font:inherit;font-size:16px;padding:6px;border-radius:10px;border:2px sol
 .card{padding:18px 22px}.opt,.line{font-size:20px}.ctx{font-size:18px}.card .sub{font-size:16px}.btn{font-size:19px}.chip{font-size:19px}
 .modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}.modal.hide{display:none}
 .mbox{background:#fff3e2;border-radius:22px;padding:20px 22px;max-width:520px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 10px 30px #0006}.mbox h2{margin:0 0 6px;color:var(--accink)}
+#opengames{position:relative;padding-right:18px}#opengames .chev{display:inline-block;margin-left:6px;font-size:15px;background:#fff3;border-radius:10px;padding:0 7px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffb454cc}70%{box-shadow:0 0 0 12px #ffb45400}100%{box-shadow:0 0 0 0 #ffb45400}}
+#opengames.pulse{animation:pulse 1.6s infinite}
+.pickhint{display:none;flex-basis:100%;font-size:15px;font-weight:700;color:var(--acc)}.pickhint.on{display:block}
+.nextgame{margin-top:16px}
+#sidenav{display:none}.ver{text-align:center;color:#fff9;margin:10px 0;font-size:14px}
+@media(min-width:900px){
+ body{padding:20px 24px}
+ .wrap{max-width:1500px;display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+ .top{position:sticky;top:20px;margin:0;padding:18px 18px 16px;border-radius:24px}
+ .top h1{font-size:25px;line-height:1.15}
+ .trow{flex-direction:column;align-items:stretch;gap:10px;margin-top:12px}
+ .trow .btn{width:100%;font-size:19px;padding:9px 14px;text-align:center}
+ #opengames,.pickhint{display:none!important}
+ .stat{font-size:17px;gap:14px}
+ .bar{margin:14px 0 4px}
+ #sidenav{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+ #sidenav button{font:600 18px Fredoka,Lexend,sans-serif;text-align:left;border:2px solid var(--acc);background:#fff9f0;color:var(--acc);border-radius:16px;padding:11px 14px;cursor:pointer}
+ #sidenav button:hover{background:var(--accsoft)}
+ #sidenav button.on{background:var(--acc);color:#fff}#sidenav button.done:after{content:" ★";color:#d99a00}#sidenav button.on.done:after{color:#ffd76a}
+ #games{min-height:calc(100vh - 40px)}
+ #games .card{margin:0;padding:34px 44px;min-height:calc(100vh - 60px);border-radius:28px}
+ .card h2{font-size:34px}.card .sub{font-size:20px}.skill{font-size:15px}
+ .ctx{font-size:26px;padding:16px 22px;margin:16px 0;border-radius:18px;line-height:1.35}
+ .opt,.line{font-size:26px;padding:18px 24px;border-radius:20px}
+ .opts{gap:14px;max-width:1000px}
+ .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1100px}.chip{font-size:24px;padding:16px 12px;border-radius:22px;text-align:center}
+ .fb{font-size:22px;padding:14px 18px;max-width:1000px}
+ .gb .btn,.btn.main{font-size:23px;padding:11px 26px}
+ .top .btn{font-size:19px!important;padding:9px 14px!important}
+ .rec{font-size:52px}
+ .ver{grid-column:2}
+ .nextgame{display:none}
+}
 @media(max-width:480px){body{padding:6px}.top h1{font-size:18px}.card{padding:14px 14px}.opt,.line{font-size:18px}}
 </style></head><body><div class="wrap">
 <div class="top"><h1>Keep the conversation going · Games at home</h1>
-<div class="trow"><button class="btn main" id="opengames">🎮 Games: <span id="curg">—</span></button><span class="stat"><span id="stars">★ 0</span><span id="streak">🔥 streak 0</span><span id="gdone">0/6 games</span></span><span>👤 <b id="who"></b> · <a href="#" id="chname">change name</a></span></div>
+<div class="trow"><button class="btn main" id="opengames">🎮 Games <span class="chev">▾</span> <span id="curg">—</span></button><span class="pickhint" id="pickhint">👆 Tap “Games” to choose another game any time</span><span class="stat"><span id="stars">★ 0</span><span id="streak">🔥 streak 0</span><span id="gdone">0/6 games</span></span><span>👤 <b id="who"></b> · <a href="#" id="chname">change name</a></span></div>
 <div class="trow"><button class="btn main" id="send">📤 Submit to teacher</button><button class="btn" id="resetall">🧹 Reset</button><span class="sub" id="sendmsg" style="margin:0"></span></div>
-<div class="bar"><i id="pb"></i></div></div>
+<div class="bar"><i id="pb"></i></div><div id="sidenav"></div></div>
 <div id="games"></div>
-<p class="sub" style="text-align:center;color:#fff9;margin:10px 0">version 3.3 · 28 Dec 2026</p>
+<p class="ver">version 3.4 · 28 Dec 2026</p>
 
 </div>
 <div class="modal hide" id="pick"><div class="mbox"><h2>🎮 Choose a game</h2><p class="sub">★ = finished. You can come back to any game.</p><div class="nav" id="nav"></div><button class="btn" id="pickx">✕ Close</button></div></div>
@@ -112,9 +146,9 @@ var G=[
 function $(q,r){return (r||document).querySelector(q)}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 function stars(){var t=0;for(var k in S.g)t+=S.g[k].stars||0;return t}
-function head(){var done=Object.keys(S.g).filter(function(k){return S.g[k].done}).length;$('#stars').textContent='★ '+stars();$('#streak').textContent='🔥 streak '+S.streak;$('#gdone').textContent=done+'/6 games';$('#pb').style.width=(done/6*100)+'%';[].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('done',!!(S.g[b.dataset.id]&&S.g[b.dataset.id].done))});$('#send').disabled=done<1;$('#send').title=done<1?'Play 1 game first':'';if(done<1){$('#sendmsg').textContent='Play 1 game first'}else if(/^Play 1 game/.test($('#sendmsg').textContent)){$('#sendmsg').textContent=''};$('#who').textContent=S.name||'—';}
+function head(){var done=Object.keys(S.g).filter(function(k){return S.g[k].done}).length;$('#stars').textContent='★ '+stars();$('#streak').textContent='🔥 streak '+S.streak;$('#gdone').textContent=done+'/6 games';$('#pb').style.width=(done/6*100)+'%';[].forEach.call(document.querySelectorAll('#nav button,#sidenav button'),function(b){b.classList.toggle('done',!!(S.g[b.dataset.id]&&S.g[b.dataset.id].done))});$('#send').disabled=done<1;$('#send').title=done<1?'Play 1 game first':'';if(done<1){$('#sendmsg').textContent='Play 1 game first'}else if(/^Play 1 game/.test($('#sendmsg').textContent)){$('#sendmsg').textContent=''};$('#who').textContent=S.name||'—';}
 function hit(ok,item){if(!S.t0)S.t0=Date.now();if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak}else{S.streak=0;if(item&&S.wrong.indexOf(item)<0)S.wrong.push(item)}save();head()}
-function finish(id,sc,max){if(!S.t0)S.t0=Date.now();var s=sc>=max*.8?3:sc>=max*.5?2:1;S.g[id]={done:1,stars:s,score:sc,max:max};save();head()}
+function finish(id,sc,max){if(!S.t0)S.t0=Date.now();var s=sc>=max*.8?3:sc>=max*.5?2:1;S.g[id]={done:1,stars:s,score:sc,max:max};save();head();setTimeout(function(){var gb=document.querySelector('#g_'+id+' .gb');if(gb&&!gb.querySelector('.nextgame')){var nb=el('<button class="btn main nextgame">🎮 Choose another game ▾</button>');nb.onclick=function(){$('#opengames').click()};gb.appendChild(nb)}},0)}
 function box(g){var c=el('<div class="card hide" id="g_'+g.id+'"><span class="skill">'+g.skill+'</span><h2>'+g.name+'</h2><p class="sub">'+g.desc+'</p><div class="gb"></div></div>');$('#games').appendChild(c);return $('.gb',c)}
 function phraseBtns(onpick){var w=el('<div class="chips"></div>');Object.keys(PH).forEach(function(k){var b=el('<button class="chip">'+PH[k]+'</button>');b.onclick=function(){onpick(k,b)};w.appendChild(b)});return w}
 /* ---------- builders ---------- */
@@ -165,14 +199,15 @@ function mkReview(g){var b=box(g),pool=[],i=0,sc=0;
  r.appendChild(phraseBtns(function(k,btn){if(got)return;var ok=k===p.a;if(ok){got=true;sc++;btn.classList.add('on');fb.className='fb on ok';fb.textContent='✔ '+PH[k];hit(true);var n=el('<button class="btn main">Next ▸</button>');n.onclick=function(){i++;show()};r.appendChild(n)}else{hit(false);fb.className='fb on no';fb.textContent='Not yet. Try again.'}}));r.appendChild(fb)}
  show()}
 var B={recall:mkRecall,listen:mkListen,catch:mkCatch,mcq:mkMcq,rec:mkRec,review:mkReview};
-G.forEach(function(g){B[g.type](g);var n=el('<button data-id="'+g.id+'">'+g.name.split(' · ')[0]+'</button>');n.onclick=function(){go(g.id);$('#pick').classList.add('hide')};$('#nav').appendChild(n)});
-function go(id){var gg=G.filter(function(g){return g.id===id})[0];$('#curg').textContent=gg.name.split(' · ')[0];G.forEach(function(g){$('#g_'+g.id).classList.toggle('hide',g.id!==id)});[].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('on',b.dataset.id===id)});window.scrollTo(0,0)}
+G.forEach(function(g){B[g.type](g);var n=el('<button data-id="'+g.id+'">'+g.name.split(' · ')[0]+'</button>');n.onclick=function(){go(g.id);$('#pick').classList.add('hide')};$('#nav').appendChild(n);var n2=n.cloneNode(true);n2.onclick=n.onclick;$('#sidenav').appendChild(n2)});
+function go(id){var gg=G.filter(function(g){return g.id===id})[0];$('#curg').textContent=gg.name.split(' · ')[0];G.forEach(function(g){$('#g_'+g.id).classList.toggle('hide',g.id!==id)});[].forEach.call(document.querySelectorAll('#nav button,#sidenav button'),function(b){b.classList.toggle('on',b.dataset.id===id)});window.scrollTo(0,0)}
 function cleanName(v){return (v||'').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,30)}
 function openGate(){$('#nm').value=S.name||'';$('#nmerr').textContent='';$('#gate').classList.remove('hide');setTimeout(function(){$('#nm').focus()},50)}
-function tryStart(){var n=cleanName($('#nm').value);if(n.length<2){$('#nmerr').textContent='Please type your name (at least 2 letters).';return}S.name=n;save();head();$('#gate').classList.add('hide')}
+function tryStart(){var n=cleanName($('#nm').value);if(n.length<2){$('#nmerr').textContent='Please type your name (at least 2 letters).';return}S.name=n;save();head();$('#gate').classList.add('hide');pickHint()}
 $('#gostart').onclick=tryStart;$('#nm').onkeydown=function(e){if(e.key==='Enter')tryStart()};
 $('#chname').onclick=function(e){e.preventDefault();openGate()};
-$('#opengames').onclick=function(){if(!S.name){openGate();return}$('#pick').classList.remove('hide')};
+$('#opengames').onclick=function(){if(!S.name){openGate();return}S.seenPick=1;save();$('#opengames').classList.remove('pulse');$('#pickhint').classList.remove('on');$('#pick').classList.remove('hide')};
+function pickHint(){if(!S.seenPick&&S.name){$('#opengames').classList.add('pulse');$('#pickhint').classList.add('on')}}
 $('#pickx').onclick=function(){$('#pick').classList.add('hide')};$('#pick').onclick=function(e){if(e.target===this)this.classList.add('hide')};
 if(!S.name)openGate();
 var EXEC='https://script.google.com/macros/s/AKfycbzKA2C5rjc-760_3v8REKY1Cc2I9b6V_WUEkd-on7dymc_cq_aOlLzzc_DZ_-qNftLn/exec',KK='fd33578b6fe87c07';
@@ -183,5 +218,5 @@ var mins=S.t0?Math.min(180,Math.round((Date.now()-S.t0)/60000)):0;
 m.textContent='Sending…';
 try{fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:KK,code:c,minutes:mins,games:games})}).then(function(){m.textContent='Sent ✔'},function(){m.textContent='Could not send. Please try again.'})}catch(e){m.textContent='Could not send. Please try again.'}};
 $('#resetall').onclick=function(){if(confirm('Reset all games and scores on this device?')){localStorage.removeItem(KEY);location.reload()}};
-go('H1');head();
+go('H1');head();pickHint();
 </script></body></html>
