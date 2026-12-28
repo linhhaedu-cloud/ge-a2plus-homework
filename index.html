@@ -78,7 +78,7 @@ var G=[
  ['Your neighbour says: “I get up at six every day.” You do too.','same'],
  ['A customer tells you at the desk: “My flight was late again.” Show you are interested.','react'],
  ['Your friend says: “I moved to a new flat.” Ask a question.','more']]},
-{id:'H2',name:'Listen and pick the best reaction',skill:'Reviews: reactions and voice',desc:'Press 🔊, listen, then choose. Open the script only after you answer.',type:'listen',
+{id:'H2',name:'Listen and pick the best reaction',skill:'Reviews: reactions and voice',desc:'Read what the person says, then choose the best reaction. Real audio is coming soon.',type:'listen',
  items:[
  ['Ann says to you at the café: “I started yoga classes.”','Oh, really? So, what’s it like?',['Oh, really? So, what’s it like?','Anyway, I should go.','Yes, I am a teacher.'],'Oh, really? shows interest and the question keeps Ann talking.'],
  ['Your neighbour says in the lift: “It is so cold today!”','Same here. I wear two coats!',['Anyway, I should go.','Same here. I wear two coats!','What about me?'],'Same here agrees and adds a little more.'],
@@ -109,7 +109,6 @@ function stars(){var t=0;for(var k in S.g)t+=S.g[k].stars||0;return t}
 function head(){var done=Object.keys(S.g).filter(function(k){return S.g[k].done}).length;$('#stars').textContent='★ '+stars();$('#streak').textContent='🔥 streak '+S.streak;$('#gdone').textContent=done+'/6 games';$('#pb').style.width=(done/6*100)+'%';[].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('done',!!(S.g[b.dataset.id]&&S.g[b.dataset.id].done))});$('#fin').classList.toggle('hide',done<6);var c=$('#code').value||S.code||'—';$('#pcode').textContent=c+'|'+G.map(function(g){return g.id+':'+((S.g[g.id]||{}).stars||0)}).join(',')+'|best streak '+S.best}
 function hit(ok,item){if(!S.t0)S.t0=Date.now();if(ok){S.streak++;if(S.streak>S.best)S.best=S.streak}else{S.streak=0;if(item&&S.wrong.indexOf(item)<0)S.wrong.push(item)}save();head()}
 function finish(id,sc,max){if(!S.t0)S.t0=Date.now();var s=sc>=max*.8?3:sc>=max*.5?2:1;S.g[id]={done:1,stars:s,score:sc,max:max};save();head()}
-function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function box(g){var c=el('<div class="card hide" id="g_'+g.id+'"><span class="skill">'+g.skill+'</span><h2>'+g.name+'</h2><p class="sub">'+g.desc+'</p><div class="gb"></div></div>');$('#games').appendChild(c);return $('.gb',c)}
 function phraseBtns(onpick){var w=el('<div class="chips"></div>');Object.keys(PH).forEach(function(k){var b=el('<button class="chip">'+PH[k]+'</button>');b.onclick=function(){onpick(k,b)};w.appendChild(b)});return w}
 /* ---------- builders ---------- */
@@ -122,9 +121,9 @@ function mkRecall(g){var b=box(g),i=0,sc=0,done=false;
 function mkListen(g){var b=box(g),i=0,sc=0;
  function show(){b.innerHTML='';if(i>=g.items.length){finish(g.id,sc,g.items.length);b.innerHTML='<p><b>Done: '+sc+'/'+g.items.length+'</b></p>';return}
  var it=g.items[i],ans=it[1];b.appendChild(el('<div class="ctx">'+(i+1)+'/'+g.items.length+' · '+it[0]+'</div>'));
- var pb=el('<button class="btn main">🔊 Hear the situation</button>');pb.onclick=function(){say(it[0].replace(/^[^:]*:\s*/,'').replace(/[“”]/g,''))};b.appendChild(pb);
+ b.appendChild(el('<div class="sub">Real voice audio is coming soon. For now, read what the person says, then choose.</div>'));
  var o=el('<div class="opts"></div>'),fb=el('<div class="fb"></div>'),locked=false;
- it[2].forEach(function(t){var x=el('<button class="opt">'+t+'</button>');x.onclick=function(){if(locked)return;locked=true;var ok=t===ans;if(ok)sc++;x.classList.add(ok?'ok':'no');hit(ok,ok?null:g.id+'-'+i);fb.className='fb on '+(ok?'ok':'no');fb.textContent=(ok?'✔ ':'Best answer: “'+ans+'”. ')+it[3];var sp=el('<button class="btn">🔊 Hear the best reply</button>');sp.onclick=function(){say(ans)};b.appendChild(sp);var n=el('<button class="btn main">Next ▸</button>');n.onclick=function(){i++;show()};b.appendChild(n)};o.appendChild(x)});
+ it[2].forEach(function(t){var x=el('<button class="opt">'+t+'</button>');x.onclick=function(){if(locked)return;locked=true;var ok=t===ans;if(ok)sc++;x.classList.add(ok?'ok':'no');hit(ok,ok?null:g.id+'-'+i);fb.className='fb on '+(ok?'ok':'no');fb.textContent=(ok?'✔ ':'Best answer: “'+ans+'”. ')+it[3];var n=el('<button class="btn main">Next ▸</button>');n.onclick=function(){i++;show()};b.appendChild(n)};o.appendChild(x)});
  b.appendChild(o);b.appendChild(fb)}
  show()}
 function mkCatch(g){var b=box(g),i=0,sc=0;
